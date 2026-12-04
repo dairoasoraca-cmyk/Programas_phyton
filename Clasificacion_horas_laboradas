@@ -1,0 +1,60 @@
+# Dairo Alfonso Soraca Castro
+# grupo 119
+# programa Ingeniería Industrial
+# Codigo fuente: autoria propia
+# Registro horas de trabajadas en la jornada laboral
+# Función para clasificar la jornada laboral
+def clasificar_jornada(total_horas):
+    if total_horas > 40:
+        return "Sobretiempo"
+    else:
+        return "Horario estándar"
+
+# Crear matriz vacía
+recursos = []
+
+# Solicitar información de 4 recursos
+for i in range(4):
+    print(f"\n--- Recurso {i + 1} ---")
+
+    nombre = input("Ingrese el nombre del recurso: ")
+
+    lunes = float(input("Horas trabajadas el lunes: "))
+    martes = float(input("Horas trabajadas el martes: "))
+    miercoles = float(input("Horas trabajadas el miércoles: "))
+    jueves = float(input("Horas trabajadas el jueves: "))
+    viernes = float(input("Horas trabajadas el viernes: "))
+
+    total_horas = lunes + martes + miercoles + jueves + viernes
+    clasificacion = clasificar_jornada(total_horas)
+
+    recursos.append([
+        nombre,
+        lunes,
+        martes,
+        miercoles,
+        jueves,
+        viernes,
+        total_horas,
+        clasificacion
+    ])
+
+# Mostrar la matriz completa
+print("\nREPORTE SEMANAL DE HORAS TRABAJADAS")
+print("-" * 95)
+print(f"{'Nombre':<15}{'Lun':<8}{'Mar':<8}{'Mié':<8}{'Jue':<8}{'Vie':<8}{'Total':<10}{'Clasificación'}")
+print("-" * 95)
+
+for recurso in recursos:
+    print(
+        f"{recurso[0]:<15}"
+        f"{recurso[1]:<8}"
+        f"{recurso[2]:<8}"
+        f"{recurso[3]:<8}"
+        f"{recurso[4]:<8}"
+        f"{recurso[5]:<8}"
+        f"{recurso[6]:<10}"
+        f"{recurso[7]}"
+    )
+
+print("-" * 95)
